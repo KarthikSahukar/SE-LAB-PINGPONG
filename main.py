@@ -2,7 +2,9 @@ import pygame
 from game.game_engine import GameEngine
 
 # Initialize pygame/Start application
+pygame.mixer.pre_init(frequency=44100, size=-16, channels=2, buffer=64)
 pygame.init()
+pygame.mixer.init()
 
 # Screen dimensions
 WIDTH, HEIGHT = 800, 600
@@ -29,7 +31,7 @@ def main():
                 running = False
 
         engine.handle_input()
-        engine.update()
+        engine.update(SCREEN)
         engine.render(SCREEN)
 
         pygame.display.flip()

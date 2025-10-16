@@ -14,16 +14,34 @@ class Ball:
         self.velocity_x = random.choice([-5, 5])
         self.velocity_y = random.choice([-3, 3])
 
-    def move(self):
+    def move(self, engine=None):
         self.x += self.velocity_x
         self.y += self.velocity_y
 
         if self.y <= 0 or self.y + self.height >= self.screen_height:
             self.velocity_y *= -1
+            if engine:
+                engine.wall_sound.play()
 
-    def check_collision(self, player, ai):
-        if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
+
+    def check_collision(self, player, ai, engine=None):
+        ball_rect = self.rect()
+        player_rect = player.rect()
+        ai_rect = ai.rect()
+
+        if ball_rect.colliderect(player_rect):
+            self.x = player_rect.right
             self.velocity_x *= -1
+            if engine:
+                engine.paddle_sound.play()
+
+        elif ball_rect.colliderect(ai_rect):
+            self.x = ai_rect.left - self.width
+            self.velocity_x *= -1
+            if engine:
+                engine.paddle_sound.play()
+
+
 
     def reset(self):
         self.x = self.original_x
